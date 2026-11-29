@@ -1,0 +1,36 @@
+[Unit]
+Description=cloudily flow recorder (training data: source address, score and flow features; no payloads)
+After=network-online.target cloudily-agent.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cloudily
+Group=cloudily
+EnvironmentFile=-/etc/cloudily/agent.env
+Environment=CLOUDBOOT_HOME=/var/lib/cloudily CLOUDILY_NO_SUDO=1
+# /var/lib/cloudily/dumps must exist before the sandbox is set up: the collector install creates it (owner cloudily, mode 0750)
+ExecStart=/usr/local/lib/cloudily/flowdump.sh
+Restart=always
+RestartSec=10
+
+# only what packet capture needs
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/cloudily/dumps
+PrivateTmp=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_PACKET AF_UNIX AF_NETLINK   # AF_NETLINK: reading this machine's own addresses (to mark the traffic it started itself)
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+MemoryMax=256M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target
