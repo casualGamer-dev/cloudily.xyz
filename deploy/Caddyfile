@@ -1,0 +1,8 @@
+# Automatic HTTPS (Let's Encrypt). API_DOMAIN and APP_DOMAIN must point at this host.
+{$API_DOMAIN} {
+	reverse_proxy backend:9000
+}
+
+{$APP_DOMAIN} {
+	reverse_proxy dashboard:3002
+}
