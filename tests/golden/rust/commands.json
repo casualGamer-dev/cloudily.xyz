@@ -1,0 +1,83 @@
+{
+ "platform_pubkey": "GAF3YNDKK5THYOABEC6ZY76X4UOSYX675I342L236QC3FRV7N4WXRTM4",
+ "node_id": "node-abc123",
+ "commands": [
+  {
+   "id": "cmd0",
+   "kind": "simulate_attack",
+   "params": {
+    "family": "Syn",
+    "flows": 50
+   },
+   "expires": 1900000000,
+   "message": "cmd0:node-abc123:simulate_attack:{\"family\":\"Syn\",\"flows\":50}:1900000000",
+   "signature": "6a4d7569234b80cd5c00362f3720202aefb723b5264a493437f789d29c3f7609f10e20826a436087b0fc7edace2b6b6b97ae0f299c61e9bad640170d26fa790b"
+  },
+  {
+   "id": "cmd1",
+   "kind": "unblock",
+   "params": {
+    "z": 1,
+    "a": {
+     "y": [
+      1,
+      2,
+      {
+       "b": null,
+       "a": true
+      }
+     ],
+     "x": false
+    },
+    "m": -7
+   },
+   "expires": 1900000001,
+   "message": "cmd1:node-abc123:unblock:{\"a\":{\"x\":false,\"y\":[1,2,{\"a\":true,\"b\":null}]},\"m\":-7,\"z\":1}:1900000001",
+   "signature": "11ad4bba9640cd5f262f7162f13fff736729f63e0d88660f2054c230a9d3fc5b3f92c3c0fe5386d0719bc2f7a1189a2d879defb220eab7d6b6adb3464d225b04"
+  },
+  {
+   "id": "cmd2",
+   "kind": "simulate_attack",
+   "params": {
+    "name": "caf\u00e9 \u2603 \ud83d\ude00",
+    "q": "a\"b\\c\n\t"
+   },
+   "expires": 1900000002,
+   "message": "cmd2:node-abc123:simulate_attack:{\"name\":\"caf\\u00e9 \\u2603 \\ud83d\\ude00\",\"q\":\"a\\\"b\\\\c\\n\\t\"}:1900000002",
+   "signature": "8d46ac5aab09f56192b22d024222a5a9e7b7590bacec9f3879cadccde469cb397ae264626472e546db8d8b7fe11806ff0e9ff023bfd7ba6dad5eaa811eff830e"
+  },
+  {
+   "id": "cmd3",
+   "kind": "unblock",
+   "params": {
+    "f": 5.0,
+    "g": 0.1,
+    "h": 1.5e-07,
+    "i": 123456789.125,
+    "n": 1099511627776
+   },
+   "expires": 1900000003,
+   "message": "cmd3:node-abc123:unblock:{\"f\":5.0,\"g\":0.1,\"h\":1.5e-07,\"i\":123456789.125,\"n\":1099511627776}:1900000003",
+   "signature": "87a96278efad08fa7e96b1818a1a47dc022c34e46ce3e0732d1872e7c10644926ba64a3339356bd82687b2158f7a782e17651a0b9cf11384b92739aced47ee07"
+  },
+  {
+   "id": "cmd4",
+   "kind": "simulate_attack",
+   "params": {},
+   "expires": 1900000004,
+   "message": "cmd4:node-abc123:simulate_attack:{}:1900000004",
+   "signature": "d690f44c50f6ac328c540ffd4407bf88f4a31ed4c944fbaf4529ae25850ef407b89d0d06e1ccdeac9e8b86ffdf4a7cc3e914c138ab7720de050fe95090fbb206"
+  }
+ ],
+ "tampered": {
+  "id": "cmd0",
+  "kind": "simulate_attack",
+  "params": {
+   "family": "Syn",
+   "flows": 51
+  },
+  "expires": 1900000000,
+  "message": "cmd0:node-abc123:simulate_attack:{\"family\":\"Syn\",\"flows\":50}:1900000000",
+  "signature": "6a4d7569234b80cd5c00362f3720202aefb723b5264a493437f789d29c3f7609f10e20826a436087b0fc7edace2b6b6b97ae0f299c61e9bad640170d26fa790b"
+ }
+}

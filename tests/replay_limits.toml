@@ -1,0 +1,5 @@
+# Limits for tests/replay_check.py (a month of this VPS's real logs and 10 hours of its flows). Measured 2026-11-24: 510 flagged, 0 false alarms, 51 of 160 labelled attackers caught (0.319).
+# Tighten the catch floor when the rules improve; never loosen max_false_alarms.
+max_false_alarms = 0
+min_catch_rate = 0.30
+max_flagged_sources = 600

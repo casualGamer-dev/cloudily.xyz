@@ -1,0 +1,94 @@
+{
+ "platform_pubkey": "GAF3YNDKK5THYOABEC6ZY76X4UOSYX675I342L236QC3FRV7N4WXRTM4",
+ "node_id": "node-abc123",
+ "docs": {
+  "normal": {
+   "seq": 1795000000123,
+   "mode": "auto",
+   "kill": false,
+   "allow": [
+    "192.0.2.0/24",
+    "203.0.113.200/32"
+   ],
+   "rules": [
+    {
+     "id": "r0000000000000001",
+     "kind": "block",
+     "target": "203.0.113.5",
+     "params": {},
+     "expires": 1900000000
+    },
+    {
+     "id": "r0000000000000002",
+     "kind": "block",
+     "target": "198.51.100.0/24",
+     "params": {},
+     "expires": 0
+    },
+    {
+     "id": "r0000000000000003",
+     "kind": "ratelimit",
+     "target": "ssh-syn",
+     "params": {
+      "match": "syn",
+      "port": 22,
+      "rate": 10,
+      "burst": 20
+     },
+     "expires": 1900000000
+    },
+    {
+     "id": "r0000000000000004",
+     "kind": "ratelimit",
+     "target": "conns",
+     "params": {
+      "match": "conn",
+      "port": 443,
+      "max": 200
+     },
+     "expires": 1900000000
+    }
+   ],
+   "signature": "f495effaa443972a46bcb76c090b90539a60cdf4e45c718847529fc10bac18385af32c2f3233cf8ccc4502443f4c0ad6b7ec112d971e120cd133dca8f778200f",
+   "message": "ruleset:node-abc123:1795000000123:{\"allow\":[\"192.0.2.0/24\",\"203.0.113.200/32\"],\"kill\":false,\"mode\":\"auto\",\"rules\":[{\"expires\":1900000000,\"id\":\"r0000000000000001\",\"kind\":\"block\",\"params\":{},\"target\":\"203.0.113.5\"},{\"expires\":0,\"id\":\"r0000000000000002\",\"kind\":\"block\",\"params\":{},\"target\":\"198.51.100.0/24\"},{\"expires\":1900000000,\"id\":\"r0000000000000003\",\"kind\":\"ratelimit\",\"params\":{\"burst\":20,\"match\":\"syn\",\"port\":22,\"rate\":10},\"target\":\"ssh-syn\"},{\"expires\":1900000000,\"id\":\"r0000000000000004\",\"kind\":\"ratelimit\",\"params\":{\"match\":\"conn\",\"max\":200,\"port\":443},\"target\":\"conns\"}]}"
+  },
+  "kill": {
+   "seq": 1795000000456,
+   "mode": "off",
+   "kill": true,
+   "allow": [],
+   "rules": [],
+   "signature": "e648d394c8eae57d27f0cc5c7d36a9fa9ceda90c5d78d786b030de4bd4100e8c99059f5ed91b1c5baf13cacc9166c53423c73c9096839e4b20e104ce39424700",
+   "message": "ruleset:node-abc123:1795000000456:{\"allow\":[],\"kill\":true,\"mode\":\"off\",\"rules\":[]}"
+  },
+  "empty": {
+   "seq": 1795000000001,
+   "mode": "approve",
+   "kill": false,
+   "allow": [],
+   "rules": [],
+   "signature": "f12b1672f62e4f7b41acbbe378ac5f789a2de9ead76a2b444ade106a44b984453e054ce32987269aaff706389b0d906afd6d9d19d301eb69b8ba207aa02b7a07",
+   "message": "ruleset:node-abc123:1795000000001:{\"allow\":[],\"kill\":false,\"mode\":\"approve\",\"rules\":[]}"
+  }
+ },
+ "tampered": {
+  "seq": 1795000000123,
+  "mode": "auto",
+  "kill": false,
+  "allow": [
+   "192.0.2.0/24",
+   "203.0.113.200/32"
+  ],
+  "rules": [
+   {
+    "id": "r0000000000000001",
+    "kind": "block",
+    "target": "203.0.113.5",
+    "params": {},
+    "expires": 1900000000
+   }
+  ],
+  "signature": "f495effaa443972a46bcb76c090b90539a60cdf4e45c718847529fc10bac18385af32c2f3233cf8ccc4502443f4c0ad6b7ec112d971e120cd133dca8f778200f",
+  "message": "ruleset:node-abc123:1795000000123:{\"allow\":[\"192.0.2.0/24\",\"203.0.113.200/32\"],\"kill\":false,\"mode\":\"auto\",\"rules\":[{\"expires\":1900000000,\"id\":\"r0000000000000001\",\"kind\":\"block\",\"params\":{},\"target\":\"203.0.113.5\"},{\"expires\":0,\"id\":\"r0000000000000002\",\"kind\":\"block\",\"params\":{},\"target\":\"198.51.100.0/24\"},{\"expires\":1900000000,\"id\":\"r0000000000000003\",\"kind\":\"ratelimit\",\"params\":{\"burst\":20,\"match\":\"syn\",\"port\":22,\"rate\":10},\"target\":\"ssh-syn\"},{\"expires\":1900000000,\"id\":\"r0000000000000004\",\"kind\":\"ratelimit\",\"params\":{\"match\":\"conn\",\"max\":200,\"port\":443},\"target\":\"conns\"}]}"
+ }
+}

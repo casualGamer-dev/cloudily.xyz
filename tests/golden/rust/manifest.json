@@ -1,0 +1,17 @@
+{
+ "model": {
+  "n_flows": 400,
+  "batch": 128
+ },
+ "fedavg": {
+  "counts": [
+   3,
+   50000
+  ],
+  "max_weight": 1000,
+  "weights": [
+   3,
+   1000
+  ]
+ }
+}

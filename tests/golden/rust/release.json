@@ -1,0 +1,6 @@
+{
+ "pubkey": "00d05a1d1ea251396d557afbd4588b3c6d99dbeb972fed10a32562ea26dcdcfa",
+ "manifest": "{\"binaries\":{\"aarch64\":{\"file\":\"cloudily-agent-aarch64\",\"sha256\":\"c50df895e40cfa0e849710dfbe865cd487be1bc935f950dce978b711ad050eb1\",\"size\":15},\"x86_64\":{\"file\":\"cloudily-agent-x86_64\",\"sha256\":\"fae7434448b73ea007a7ef6664d815b9f9ca080e2840d3b9f3bb2cb658bae858\",\"size\":14}},\"channel\":\"stable\",\"created\":1795000000,\"version\":\"0.2.0\"}",
+ "signature": "de559f4dbf2605900f49146621d8308bc7821f49653b1a77611e33221c2adc59e9c7648024202744b029ed827a9ed4e4a970fdec240ff721dedb593eb21de707",
+ "binary_x86_64_hex": "7f454c4600010203040506070809"
+}
