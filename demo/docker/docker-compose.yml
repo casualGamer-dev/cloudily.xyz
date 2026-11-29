@@ -1,0 +1,41 @@
+# A second node on this machine that gets "attacked", enrolled in the real cloudily.xyz platform next to the node on the VPS.
+#   1. Dashboard -> Fleet -> Add node -> copy the token.     2. In this folder:  CLOUDILY_TOKEN=<token> docker compose up -d --build
+#   3. Dashboard -> Attack demo -> Simulate DDoS attack.      Extra traffic on the node:  docker compose --profile attack run --rm attacker
+#   Remove it:  docker compose down -v   (then revoke the node on its page)
+name: cloudily-demo
+services:
+  node:
+    build: .
+    hostname: demo-docker
+    cap_add: [NET_ADMIN, NET_RAW]
+    mem_limit: 300m
+    volumes:
+      - ../../dist/cloudily-agent-x86_64:/cloudily-agent:ro   # the signed release build (python packaging/build_release.py --version X)
+      - data:/data
+    environment:
+      CLOUDILY_TOKEN: ${CLOUDILY_TOKEN:?copy the token from Fleet -> Add node}
+      CLOUDILY_BACKEND: ${CLOUDILY_BACKEND:-https://api.cloudily.xyz}
+      NODE_NAME: ${NODE_NAME:-demo-docker}
+      CLOUDBOOT_HOME: /data
+      SENSOR: capture
+      CAPTURE_IFACE: eth0
+      POLL_SEC: "2"
+      CONFIG_SEC: "2"
+      TELEMETRY_SEC: "2"
+      PUBLISH_DELAY_SEC: "1"
+    restart: unless-stopped
+
+  # the "server" being attacked: it shares the node's network, so the node sees its traffic
+  web:
+    image: nginx:alpine
+    network_mode: service:node
+
+  attacker:
+    image: python:3.12-alpine
+    profiles: [attack]
+    depends_on: [node]
+    volumes: [./flood.py:/flood.py:ro]
+    command: ["python", "/flood.py", "node", "${FLOOD_SECS:-20}"]
+
+volumes:
+  data:
