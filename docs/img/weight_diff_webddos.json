@@ -1,0 +1,127 @@
+{
+  "versions": {
+    "before": 2,
+    "after": 3
+  },
+  "share": 8,
+  "family": "WebDDoS",
+  "weight_diff": [
+    {
+      "layer": "W1 (128x45)",
+      "n_params": 5760,
+      "mean_abs_diff": 0.008970248512923717,
+      "max_abs_diff": 0.09689754247665405,
+      "pct_changed": 88.29861111111111
+    },
+    {
+      "layer": "b1 (128)",
+      "n_params": 128,
+      "mean_abs_diff": 0.00740768713876605,
+      "max_abs_diff": 0.03094610571861267,
+      "pct_changed": 100.0
+    },
+    {
+      "layer": "W2 (64x128)",
+      "n_params": 8192,
+      "mean_abs_diff": 0.020991899073123932,
+      "max_abs_diff": 0.4783048629760742,
+      "pct_changed": 99.609375
+    },
+    {
+      "layer": "b2 (64)",
+      "n_params": 64,
+      "mean_abs_diff": 0.020617086440324783,
+      "max_abs_diff": 0.07289327681064606,
+      "pct_changed": 100.0
+    },
+    {
+      "layer": "W3 (1x64)",
+      "n_params": 64,
+      "mean_abs_diff": 0.023665400221943855,
+      "max_abs_diff": 0.07515639066696167,
+      "pct_changed": 100.0
+    },
+    {
+      "layer": "b3 (1)",
+      "n_params": 1,
+      "mean_abs_diff": 0.05199582874774933,
+      "max_abs_diff": 0.05199582874774933,
+      "pct_changed": 100.0
+    }
+  ],
+  "top_feature_shifts": [
+    {
+      "feature": "Flow IAT Min",
+      "mean_abs_dW1": 0.017806436866521835
+    },
+    {
+      "feature": "Bwd IAT Min",
+      "mean_abs_dW1": 0.017691198736429214
+    },
+    {
+      "feature": "Fwd IAT Min",
+      "mean_abs_dW1": 0.0174911767244339
+    },
+    {
+      "feature": "Down/Up Ratio",
+      "mean_abs_dW1": 0.016605278477072716
+    },
+    {
+      "feature": "Bwd Packet Length Min",
+      "mean_abs_dW1": 0.016146864742040634
+    },
+    {
+      "feature": "Bwd Packets/s",
+      "mean_abs_dW1": 0.015538019128143787
+    },
+    {
+      "feature": "Fwd Packet Length Std",
+      "mean_abs_dW1": 0.01394184771925211
+    },
+    {
+      "feature": "Total Fwd Packets",
+      "mean_abs_dW1": 0.012252937071025372
+    },
+    {
+      "feature": "Flow IAT Max",
+      "mean_abs_dW1": 0.011379340663552284
+    },
+    {
+      "feature": "Fwd IAT Std",
+      "mean_abs_dW1": 0.011118265800178051
+    }
+  ],
+  "confusion_before": {
+    "TP": 13,
+    "FP": 0,
+    "TN": 0,
+    "FN": 38
+  },
+  "confusion_after": {
+    "TP": 32,
+    "FP": 0,
+    "TN": 0,
+    "FN": 19
+  },
+  "confusion_delta": {
+    "TP": 19,
+    "FP": 0,
+    "TN": 0,
+    "FN": -19
+  },
+  "finetune_report": {
+    "accepted": true,
+    "reason": "accepted",
+    "before": {
+      "attack_recall": 0.0,
+      "benign_fpr": 0.005333333333333333,
+      "anchor_recall": 0.9815
+    },
+    "after": {
+      "attack_recall": 0.5,
+      "benign_fpr": 0.024,
+      "anchor_recall": 0.9985
+    },
+    "version": 3
+  }
+}
