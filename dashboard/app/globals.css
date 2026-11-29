@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* night chart (default): the colour table of a sea chart at night. Values are r g b. */
+  :root {
+    --c-ground: 10 20 32; --c-ground-raised: 15 28 43; --c-ground-deep: 7 14 23;
+    --c-rule: 31 51 71; --c-rule-strong: 44 71 96;
+    --c-ink: 232 223 200; --c-ink-dim: 159 176 190; --c-on-fill: 7 14 23;
+    --c-tide: 90 163 208; --c-tide-deep: 61 134 180;
+    --c-contour-1: 47 111 159; --c-contour-2: 74 147 196; --c-contour-3: 124 184 224;
+    --c-caution: 224 160 48; --c-safe: 79 179 154; --c-danger: 224 64 154;
+    color-scheme: dark;
+  }
+  /* the same chart by day: pale buff paper, deep navy lettering, darker inks so every pair still clears 4.5:1 */
+  [data-theme='day'] {
+    --c-ground: 243 240 229; --c-ground-raised: 252 250 243; --c-ground-deep: 226 233 235;
+    --c-rule: 205 214 216; --c-rule-strong: 160 177 186;
+    --c-ink: 15 34 54; --c-ink-dim: 74 94 110; --c-on-fill: 255 255 255;
+    --c-tide: 28 104 153; --c-tide-deep: 21 82 124;
+    --c-contour-1: 120 170 205; --c-contour-2: 60 130 175; --c-contour-3: 31 100 150;
+    --c-caution: 150 90 0; --c-safe: 24 110 88; --c-danger: 176 22 106;
+    color-scheme: light;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-ground text-ink antialiased;
+    caret-color: rgb(var(--c-tide));
+    accent-color: rgb(var(--c-tide));
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
+
+  h1 { @apply text-2xl font-semibold tracking-tight; }
+  h2 { @apply text-lg font-semibold; }
+
+  input, button, textarea, select {
+    font-family: inherit;
+    font-size: 16px;
+  }
+
+  code, pre, kbd {
+    @apply font-mono;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  ::selection {
+    background: rgb(var(--c-tide));
+    color: rgb(var(--c-on-fill));
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-tide outline-offset-2;
+  }
+}
+
+@layer components {
+  .text-dimmed {
+    @apply text-ink-dim;
+  }
+
+  .border-dimmed {
+    @apply border-rule;
+  }
+
+  /* panels sit one step above the chart */
+  .card {
+    @apply bg-ground-raised border border-rule rounded-lg;
+  }
+
+  .card-elevated {
+    @apply card;
+    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-semibold text-sm transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-tide hover:bg-tide-deep text-on-fill;
+  }
+
+  .btn-secondary {
+    @apply btn bg-transparent border border-rule-strong hover:bg-ink/5 text-ink;
+  }
+
+  .btn-ghost {
+    @apply btn hover:bg-ink/5 text-ink-dim hover:text-ink;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger hover:brightness-110 text-on-fill;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold border;
+  }
+
+  .badge-critical {
+    @apply badge bg-danger/15 text-danger border-danger/40;
+  }
+
+  .badge-high {
+    @apply badge bg-caution/15 text-caution border-caution/40;
+  }
+
+  .badge-medium {
+    @apply badge bg-caution/15 text-caution border-caution/40;
+  }
+
+  .badge-low {
+    @apply badge bg-tide/15 text-tide border-tide/40;
+  }
+
+  .badge-safe {
+    @apply badge bg-safe/15 text-safe border-safe/40;
+  }
+
+  .input {
+    @apply px-3 py-2 rounded-lg border border-rule-strong bg-ground-deep text-ink placeholder-ink-dim/70 focus:outline-none focus:border-tide focus:ring-1 focus:ring-tide;
+  }
+
+  .skeleton {
+    @apply bg-rule rounded animate-pulse;
+  }
+
+  /* tables read like a chart's tabulations: small-cap heads, hairlines */
+  .chart-table {
+    @apply w-full text-sm;
+    font-variant-numeric: tabular-nums;
+  }
+  .chart-table thead th {
+    @apply text-left text-xs font-semibold uppercase tracking-wider text-ink-dim px-4 py-2.5 border-b border-rule-strong whitespace-nowrap;
+  }
+  .chart-table tbody td {
+    @apply px-4 py-3 border-t border-rule;
+  }
+  .chart-table tbody tr:hover td {
+    background: rgb(var(--c-tide) / 0.07);
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .slide-in-up {
+    animation: slideInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* the one authored moment: a new danger mark settles onto the profile */
+@keyframes markSettle {
+  from { opacity: 0; transform: scale(1.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+.danger-mark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: markSettle 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in, .slide-in-up, .danger-mark { animation: none; }
+}
+
+/* scrollbars in the chart's own blues */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--c-rule-strong)) transparent;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(var(--c-rule-strong)); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-tide-deep)); }
+
+/* Viewers are read-only: every button is dimmed and inert unless it is marked data-read (navigation, theme, paging, copy). */
+[data-role="viewer"] button:not([data-read]) { opacity: 0.4; pointer-events: none; cursor: not-allowed; }
