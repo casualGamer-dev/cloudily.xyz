@@ -1,0 +1,22 @@
+//! cloudily.xyz client agent, Rust port. See AGENT_ROADMAP.md (Phase 3) for the plan and the order the pieces are ported in.
+pub mod agent;
+pub mod allowlist;
+pub mod assets;
+pub mod backend;
+pub mod capture;
+pub mod corroborate;
+pub mod defense;
+pub mod detector;
+pub mod engine;
+pub mod flowmeter;
+pub mod learn;
+pub mod logwatch;
+pub mod model;
+pub mod nginx;
+pub mod replay;
+pub mod rules;
+pub mod stellar;
+pub mod updater;
+pub mod scan;
+#[cfg(target_os = "linux")]
+pub mod sensor;
