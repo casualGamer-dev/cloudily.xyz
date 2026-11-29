@@ -1,0 +1,32 @@
+# Thresholds and weights for ai/label_sources.py. Versioned: every labelling run records the hash of this file, so a model can say exactly which labels it was trained on.
+# Labels are decided per source address per UTC day (docs/LABELLING.md).
+
+[ssh]
+attempts_attack = 3          # failed SSH attempts by one source in a day: an attacker (one mistyped password is a person; an unknown user name is a scanner)
+invalid_user_attack = 1      # attempts with an unknown user name: any one is a scanner
+attempts_attack_despite_login = 20   # a source that DID log in that day: its failures are typos unless there are this many (a brute force that got in)
+
+[web]
+probe_paths = 3              # different well-known probe paths (/.env, /.git, ...) in a day
+bad_requests = 20            # 400/404 answers in a day ...
+bad_ratio = 0.7              # ... making up at least this share of the source's requests
+login_fails = 10             # 401/403 on login-like paths in a day
+inject_hits = 1              # injection-style requests (SQL, script, ../) in a day
+normal_requests = 2          # requests answered 2xx/3xx with a browser user agent: positive evidence of a visitor
+
+[flows]
+silent_per_minute = 10       # unanswered connection attempts within a minute (the agent's syn-scan rule)
+ports_per_minute = 15        # different destination ports within a minute (the agent's port-scan rule)
+silent_total_legacy = 10     # recordings without timestamps (format 1): unanswered flows in the whole recording
+two_way_share = 0.8          # share of two-way flows (data both ways) that counts as ordinary conversations ...
+two_way_min_flows = 3        # ... at least this many flows
+
+[ports]                      # weak evidence: a probe of a commonly scanned service port that got no data back (telnet, SMB, databases, Docker API, SIP, IKE ...)
+# 3306 (MariaDB) is open on the VPS, so probes of it prove nothing there; redis listens on loopback only
+commonly_scanned = [21, 23, 25, 135, 139, 445, 500, 1433, 1521, 1723, 1883, 2323, 2375, 2376, 3389, 5060, 5432, 5900, 8009, 9200, 11211, 27017]
+suspect_probes = 2           # this many such flows from one source in a day: label `suspect` (kept out of training, both as normal and as attack, until a person decides)
+
+[weights]                    # used by the training step, not by labelling
+benign = 1.0
+unknown = 0.3                # no evidence either way: counts as normal, but a few hidden attackers are in there
+hard_negative_boost = 5.0    # a flow the model flags although its source is confirmed benign
