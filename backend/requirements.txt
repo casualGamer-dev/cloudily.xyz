@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+pydantic
+sqlalchemy>=2
+psycopg[binary]
+pyjwt[crypto]
+stellar-sdk
+requests
