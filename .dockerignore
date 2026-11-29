@@ -1,0 +1,15 @@
+.git
+.env
+deploy/.env
+**/node_modules
+dashboard/.next
+data
+backend_data
+soroban/target
+graphify-out
+.playwright-mcp
+.serena
+models/updates
+**/__pycache__
+*.log
+architecture_*.png

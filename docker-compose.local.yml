@@ -1,0 +1,54 @@
+# Whole platform on THIS machine: no public domain, no HTTPS, no Caddy. Uses the repo-root .env (Privy keys, contract, admin key).
+#   docker compose -f docker-compose.local.yml up -d --build
+#   dashboard http://localhost:3002 (dev login: any name)     backend http://localhost:9000
+# Dev mode: dev login enabled, Postgres for real, node wallets are Privy wallets when PRIVY_* are set in .env.
+# host.docker.internal is how containers (aggregator, agents) reach the backend published on this machine.
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: cloudily, POSTGRES_PASSWORD: local, POSTGRES_DB: cloudily }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U cloudily"], interval: 3s, retries: 20 }
+
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["9000:9000"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      CLOUDILY_ENV: dev
+      DATABASE_URL: postgresql+psycopg://cloudily:local@db:5432/cloudily
+      RELEASE_ADMIN_TOKEN: ${RELEASE_ADMIN_TOKEN:-local-release-admin}   # the maintainer token for publishing releases (local default; production sets its own)
+      RELEASES_DIR: /data/releases
+      PUBLIC_URL: ${PUBLIC_URL:-http://host.docker.internal:9000}   # set PUBLIC_URL=http://<this PC's LAN IP>:9000 so other devices (agents, the Arduino) can reach it
+      DASHBOARD_ORIGINS: http://localhost:3002
+      PRIVY_APP_ID: ${PRIVY_APP_ID:-}
+      PRIVY_APP_SECRET: ${PRIVY_APP_SECRET:-}
+      AGGREGATOR_TOKEN: local-aggregator-token
+      CLOUDBOOT_CONTRACT: ${CLOUDBOOT_CONTRACT:?run python scripts/deploy_testnet.py first}
+    volumes: [backenddata:/data, "./dist:/app/dist:ro"]   # release files from packaging/build_release.py, served at /dl
+
+  dashboard:
+    build:
+      context: ./dashboard
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:9000
+        NEXT_PUBLIC_PRIVY_APP_ID: ""        # empty: name-only dev login (Privy login needs an allowed origin; see DEPLOYMENT.md)
+    ports: ["3002:3002"]
+
+  # Closes the federated round once on demand:  docker compose -f docker-compose.local.yml run --rm aggregator
+  aggregator:
+    build: { context: ., dockerfile: Dockerfile }
+    profiles: ["tools"]
+    depends_on: [backend]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      AGGREGATOR_STELLAR_SECRET: ${AGGREGATOR_STELLAR_SECRET:?run python scripts/deploy_testnet.py first}
+      CLOUDBOOT_CONTRACT: ${CLOUDBOOT_CONTRACT}
+      CLOUDILY_BACKEND: ${PUBLIC_URL:-http://host.docker.internal:9000}
+      AGGREGATOR_TOKEN: local-aggregator-token
+    entrypoint: ["python", "aggregator.py"]
+
+volumes:
+  pgdata:
+  backenddata:

@@ -1,0 +1,7 @@
+# Client agent (what customers run). Training/test extras are in requirements-dev.txt.
+numpy
+psutil
+requests
+stellar-sdk
+# live packet capture (SENSOR=capture, the default): Linux uses a raw socket (stdlib); other platforms need scapy
+scapy; sys_platform != "linux"

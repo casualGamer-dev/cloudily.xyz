@@ -1,0 +1,99 @@
+# cloudily.xyz platform: Postgres + backend + dashboard, reached through a Cloudflare Tunnel (or Caddy). The only published ports are on 127.0.0.1.
+#   cp deploy/.env.example deploy/.env   (fill it in)   then   docker compose --env-file deploy/.env up -d --build
+# A cloudflared that already runs on the host: add the public hostnames to ITS tunnel, api -> http://localhost:9000 and app -> http://localhost:3002.
+# Profiles: tunnel = a cloudflared container of our own (needs CLOUDFLARE_TUNNEL_TOKEN) | caddy = Caddy on 80/443 (a host with free ports) | aggregator = the federated-learning round closer (needs the contract ADMIN key)
+name: cloudily
+# Customers run only the agent (see Dockerfile / the dashboard's install command); nothing here runs on their servers.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cloudily
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      POSTGRES_DB: cloudily
+    mem_limit: 768m
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cloudily"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      CLOUDILY_ENV: production
+      DATABASE_URL: postgresql+psycopg://cloudily:${DB_PASSWORD}@db:5432/cloudily
+      PUBLIC_URL: https://${API_DOMAIN:?set API_DOMAIN}
+      DASHBOARD_ORIGINS: https://${APP_DOMAIN:?set APP_DOMAIN}
+      TRUST_PROXY: ${TRUST_PROXY:-cloudflare}   # cloudflare = CF-Connecting-IP (tunnel) | 1 = last X-Forwarded-For entry (Caddy/nginx)
+      RELEASE_ADMIN_TOKEN: ${RELEASE_ADMIN_TOKEN:-}   # the maintainer token for publishing agent releases; empty = publishing disabled
+      RELEASES_DIR: /data/releases
+      PRIVY_APP_ID: ${PRIVY_APP_ID:?set PRIVY_APP_ID}
+      PRIVY_APP_SECRET: ${PRIVY_APP_SECRET:?set PRIVY_APP_SECRET}
+      PLATFORM_SIGNING_SECRET: ${PLATFORM_SIGNING_SECRET:?set PLATFORM_SIGNING_SECRET}
+      AGGREGATOR_TOKEN: ${AGGREGATOR_TOKEN:?set AGGREGATOR_TOKEN}
+      CLOUDBOOT_CONTRACT: ${CLOUDBOOT_CONTRACT:?set CLOUDBOOT_CONTRACT}
+      STELLAR_RPC_URL: ${STELLAR_RPC_URL:-https://soroban-testnet.stellar.org}
+      STELLAR_NETWORK: ${STELLAR_NETWORK:-testnet}
+      AGENT_IMAGE: ${AGENT_IMAGE:-cloudily/agent:latest}
+    mem_limit: 768m
+    ports: ["127.0.0.1:9000:9000"]   # loopback only: a tunnel on this host reaches it, the internet cannot
+    volumes: [backenddata:/data, "./dist:/app/dist:ro"]   # dist/ = build output of packaging/build_release.py: /install.sh downloads the signed agent from here
+
+  dashboard:
+    build:
+      context: ./dashboard
+      args:
+        NEXT_PUBLIC_API_URL: https://${API_DOMAIN}
+        NEXT_PUBLIC_PRIVY_APP_ID: ${PRIVY_APP_ID}
+    mem_limit: 768m
+    ports: ["127.0.0.1:3002:3002"]
+    restart: unless-stopped
+
+  # The way in: an outbound tunnel to Cloudflare. Public hostnames are configured in the Cloudflare dashboard (api -> http://backend:9000, app -> http://dashboard:3002).
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    profiles: [tunnel]
+    restart: unless-stopped
+    depends_on: [backend, dashboard]
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}   # only used with --profile tunnel
+    mem_limit: 128m
+
+  # Closes the federated-learning round on a timer. Holds the contract ADMIN key: keep it out of every other service.
+  aggregator:
+    profiles: [aggregator]
+    build: { context: ., dockerfile: Dockerfile }
+    image: ${AGENT_IMAGE:-cloudily/agent:latest}
+    restart: unless-stopped
+    depends_on: [backend]
+    environment:
+      AGGREGATOR_STELLAR_SECRET: ${AGGREGATOR_STELLAR_SECRET:-}   # required for --profile aggregator (the contract ADMIN key); the service refuses to run without it
+      CLOUDBOOT_CONTRACT: ${CLOUDBOOT_CONTRACT}
+      CLOUDILY_BACKEND: https://${API_DOMAIN}   # must equal the backend PUBLIC_URL: model URLs on-chain are checked against it
+      AGGREGATOR_TOKEN: ${AGGREGATOR_TOKEN}
+      STELLAR_RPC_URL: ${STELLAR_RPC_URL:-https://soroban-testnet.stellar.org}
+    # AGGREGATE_EVERY_SEC is the round length.
+    entrypoint: ["sh", "-c", "while true; do python aggregator.py || true; sleep ${AGGREGATE_EVERY_SEC:-3600}; done"]
+
+  caddy:
+    profiles: [caddy]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [backend, dashboard]
+    ports: ["80:80", "443:443"]
+    environment:
+      API_DOMAIN: ${API_DOMAIN}
+      APP_DOMAIN: ${APP_DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+
+volumes:
+  pgdata:
+  backenddata:
+  caddy_data:

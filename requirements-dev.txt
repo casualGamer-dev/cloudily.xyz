@@ -1,0 +1,11 @@
+-r requirements.txt
+-r backend/requirements.txt
+# training / evaluation only (ai/train_v2.py, ai/convert_model.py, ai/make_golden.py, ai/make_replay.py, tests)
+torch
+scapy
+pandas
+pyarrow
+scikit-learn
+pytest
+httpx
+playwright

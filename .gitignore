@@ -1,0 +1,137 @@
+# -------------------------
+# OS Files
+# -------------------------
+.DS_Store
+Thumbs.db
+
+# -------------------------
+# Environment / Secrets
+# -------------------------
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# SentinelAI agent private keys
+REPORT_PRIVATE_KEY
+AGENT_PRIVATE_KEY
+
+# -------------------------
+# Node / JavaScript
+# -------------------------
+node_modules/
+npm-debug.log
+yarn-error.log
+.pnpm-debug.log
+
+# Next.js
+.next/
+out/
+.vercel/
+
+# -------------------------
+# Python
+# -------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.cache/
+.venv/
+venv/
+env/
+*.whl
+
+
+# -------------------------
+# Hardhat / Solidity
+# -------------------------
+cache/
+artifacts/
+typechain/
+coverage/
+coverage.json
+
+# Local blockchain state (Hardhat node)
+database.db
+chainstate/
+logs/hardhat.log
+
+# -------------------------
+# Logs & Data
+# -------------------------
+*.log
+logs/
+debug.log
+
+# Flow dump files
+flows/
+*.pcap
+*.cap
+
+# -------------------------
+# Build / Temp
+# -------------------------
+dist/
+build/
+tmp/
+temp/
+
+# -------------------------
+# IDE / Editor files
+# -------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# -------------------------
+# Zip / Archive Files
+# -------------------------
+*.zip
+*.rar
+*.7z
+*.gz
+*.tar
+*.tar.gz
+
+# -------------------------
+# Dataset Files
+# -------------------------
+
+*.csv
+data/
+datasets/
+
+# -------------------------
+# Misc
+# -------------------------
+*.pid
+*.cache
+venv
+# CloudBoot
+data/nodes/
+soroban/target/
+soroban/.stellar/
+*.zip
+mitigations.log
+
+# platform deployment
+deploy/.env
+backend_data/
+*.sqlite
+
+# Rust agent build output
+agent-rs/target/
+/.playwright-mcp
+/graphify-out
+
+# release build output (packaging/build_release.py)
+/dist/
+
+.serena/
+models/updates/
+vps details.md
+models/candidate/
+!packaging/release-pubkey.pem
