@@ -1,0 +1,5 @@
+demo-key.pem
+site/assets/
+site/manifest.json
+site/manifest.sig
+site/config.js

@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>cloudily CDN prototype</title>
+<style>body{font:14px system-ui;max-width:720px;margin:2rem auto;padding:0 1rem;background:#0f1722;color:#dfe8f2}button{margin:0 .5rem .5rem 0;padding:.5rem .9rem}pre{background:#0a111a;padding:1rem;border-radius:6px;min-height:12rem;white-space:pre-wrap}td{padding:.2rem 1rem .2rem 0}</style>
+<h1>Browser-to-browser delivery</h1>
+<p>Open this page in a second tab, then load the same file in both. The second tab should get it from the first tab, hash-checked against the signed manifest.</p>
+<button id="small">Load small.bin (200 KB)</button><button id="big">Load big.bin (3 MB)</button>
+<table id="stats"></table>
+<pre id="log"></pre>
+<script src="/config.js"></script>
+<script src="/loader.js"></script>
+<script>
+const log = document.getElementById('log');
+window.addEventListener('cdn', (e) => {
+  log.textContent += new Date().toLocaleTimeString() + '  ' + e.detail.msg + '\n';
+  const s = e.detail.stats;
+  document.getElementById('stats').innerHTML = `<tr><td>peers connected</td><td>${e.detail.peers}</td></tr><tr><td>files from origin</td><td>${s.origin} (${s.originBytes} bytes)</td></tr><tr><td>files from peers</td><td>${s.peer} (${s.peerBytes} bytes)</td></tr><tr><td>bytes served to peers</td><td>${s.servedBytes}</td></tr>`;
+});
+async function load(path) {
+  await window.cdn.ready;
+  const t = performance.now(), r = await fetch(path);
+  const n = (await r.arrayBuffer()).byteLength;
+  log.textContent += `loaded ${path}: ${n} bytes in ${Math.round(performance.now() - t)} ms, source ${r.headers.get('X-Cdn-Source')}\n`;
+}
+small.onclick = () => load('/assets/small.bin'); big.onclick = () => load('/assets/big.bin');
+</script>
